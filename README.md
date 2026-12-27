@@ -90,3 +90,7 @@ The dashboard remains `noindex` and private. Its semantic structure, description
 viewport and favicon are in place; it is intentionally not in a sitemap. A public
 landing page and signup/abuse policy are prerequisites for acquisition through
 SEO. The phased product roadmap records those follow-ups.
+
+## Production runtime identity
+
+The production service runs as the non-login system user `svc-lua`. Install `deploy/97-lua-recon-canary-identity.conf` under `/etc/systemd/system/lua-recon-canary.service.d/97-runtime-identity.conf` when provisioning the service. Grant read/write access to its own app/data and app/logs directories only. Keep the existing application backup identity and ensure its required access to state files is preserved.
